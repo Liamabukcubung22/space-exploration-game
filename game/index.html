@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Prospector — a space exploration game</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="game-canvas"></canvas>
+
+  <div id="hud-top">
+    <span id="hud-title">STARLIGHT PROSPECTOR</span>
+    <span class="chip" id="chip-fuel"><span class="label">FUEL</span><span class="value" id="fuel-val">100</span><span class="bar"><div id="fuel-bar" style="width:100%"></div></span></span>
+    <span class="chip"><span class="label">ORE</span><span class="value" id="ore-val">0/60</span></span>
+    <span class="chip"><span class="label">CREDITS</span><span class="value" id="credits-val">0</span></span>
+    <span class="chip"><span class="label">GOAL</span><span class="value" id="goal-val">0/1000</span></span>
+    <span class="chip" id="chip-hull"><span class="label">HULL</span><span class="value" id="hull-val">100%</span><span class="bar"><div id="hull-bar" style="width:100%"></div></span></span>
+    <span class="chip"><span class="label">RELICS</span><span class="value" id="relic-val">0/3</span></span>
+    <span class="chip"><span class="label">TIME</span><span class="value" id="time-val">00:00</span></span>
+    <span class="chip"><span class="label">SCAN</span><span class="value" id="scan-val">READY</span></span>
+    <button id="sound-toggle" type="button">SOUND ON</button>
+  </div>
+
+  <div id="log-panel">
+    <div id="log-header"><span>DISCOVERY LOG</span><span id="log-count">0 entries</span></div>
+    <ul id="log-list"></ul>
+  </div>
+
+  <div id="hud-bottom">
+    <b>W A S D / arrows</b> fly &nbsp;·&nbsp; <b>Q</b> scan &nbsp;·&nbsp; <b>E</b> mine / investigate &nbsp;·&nbsp; <b>F</b> dock at station &nbsp;·&nbsp; <b>Click</b> autopilot &nbsp;·&nbsp; <b>P</b> pause
+  </div>
+
+  <div id="action-prompt" class="hidden"></div>
+  <div id="rescue-prompt" class="hidden">OUT OF FUEL — press R for a rescue tug (−100 credits)</div>
+
+  <div id="title-overlay" class="overlay">
+    <div class="overlay-card">
+      <h1>STARLIGHT PROSPECTOR</h1>
+      <h2>A one-ship charter on the edge of the charted dark</h2>
+      <p>Haven Station has staked you one ship, one tank of fuel and one charter:
+      earn <b>1,000 credits</b> before the 30-minute window closes. Mine ore from
+      the worlds, sell it at the station, and bring home the <b>three lost relics</b>
+      the old charts whisper about.</p>
+      <div class="controls">
+        <b>W / &uarr;</b> thrust &nbsp; <b>A D / &larr; &rarr;</b> steer &nbsp; <b>S / &darr;</b> brake<br>
+        <b>Q</b> scan the dark for uncharted worlds &nbsp; <b>E</b> mine ore / investigate signals<br>
+        <b>F</b> dock at Haven Station to sell, refuel and repair &nbsp; <b>Click</b> autopilot to a world<br>
+        <b>R</b> rescue tug when out of fuel &nbsp; <b>P</b> pause
+      </div>
+      <p>Fuel burns, the belt bites, and the far worlds pay best. Fly further, find more.</p>
+      <button id="start-button" class="big-button" type="button">LAUNCH</button>
+    </div>
+  </div>
+
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <h1>PAUSED</h1>
+      <p>The Kestrel holds position. The charter clock is stopped.</p>
+      <button id="resume-button" class="big-button" type="button">RESUME</button>
+    </div>
+  </div>
+
+  <div id="end-overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <h1 id="end-title">CHARTER COMPLETE</h1>
+      <p id="end-reason"></p>
+      <p id="end-stats"></p>
+      <button id="restart-button" class="big-button" type="button">FLY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
