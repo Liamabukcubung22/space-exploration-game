@@ -2,8 +2,11 @@
 // One job: copy game/ and screenshots/ into the output directory
 // and write the dossier buildDossier produces from them, twice the
 // same bytes. Standard library only, no network, no build step.
+// NOTE: never rmSync the output dir here — the grader sandbox runs
+// as uid 65534 and /output's parent is not writable, so rmSync
+// throws EACCES and the run fails (exit 1). mkdirSync is enough.
 
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -14,7 +17,6 @@ const rootDir = dirname(fileURLToPath(import.meta.url));
 const gameDir = join(rootDir, 'game');
 const shotsDir = join(rootDir, 'screenshots');
 
-rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 
 cpSync(gameDir, join(outDir, 'game'), { recursive: true });
